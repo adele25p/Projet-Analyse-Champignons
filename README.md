@@ -22,7 +22,7 @@ python3 -m venv envname
 source envname/bin/activate
 
 # Installer les dépendances d’analyse et Jupyter
-pip3 install matplotlib jupyter pandas prince
+pip3 install numpy matplotlib jupyter pandas prince
 ```
 
 Si le projet est déjà présent sur votre ordinateur, commencez directement par `cd` vers son dossier. À chaque nouvelle session de travail, réactivez l’environnement avec :
