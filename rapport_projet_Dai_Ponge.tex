@@ -1,0 +1,202 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+% ------------------ Page de titre -------------------
+\begin{titlepage}
+
+\centering
+
+% -- Titre --
+\vspace*{1cm}
+{\Large\scshape Rapport de projet\\}
+\vspace{0.4cm}
+{\huge\bfseries Analyse des données\\ de champignons\\}
+\vspace{0.5cm}
+
+{\rule{0.6\textwidth}{0.6pt}\\}
+
+% -- Auteurs --
+\vspace{0.6cm}
+{\large Mathis DAI \& Adèle PONGE\\}
+
+% -- Image (proportion: 16:9) --
+\vspace{1.5cm}
+\includegraphics[width=\textwidth]{report_images/dataset-cover.pdf}
+
+% -- Informations sur le cours --
+\vspace{1.5cm}
+{\large S5 -- EIN5-ISCI1 -- Analyse de données\\}
+\vspace{0.3cm}
+Professeur : Charles BRAZIER\\
+
+\vfill
+
+% -- Bandeau bas de page (toute largeur) --
+\noindent
+\begin{minipage}[c]{0.6\textwidth}
+\raggedright
+\textbf{Bordeaux INP - ENSEIRB-MATMECA}\\
+\vspace{0.05cm}
+Département Informatique\\
+\vspace{0.05cm}
+Année universitaire 2026 - 2027
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.3\textwidth}
+\centering
+\includegraphics[width=\linewidth]{report_images/logo_enseirb.pdf}
+\end{minipage}
+
+% -- Pas de numéro de page pour la page de titre --
+\thispagestyle{empty}
+
+\end{titlepage}
+
+% ---------------- Table des matières ----------------
+\newpage
+\tableofcontents
+
+% ------------------ 1 Introduction ------------------
+\newpage
+\section{Introduction}
+\label{sec:intro}
+% Texte à compléter.
+% De quoi traite le rapport ?
+% Qu’est-ce qui a été fait ?
+% Pourquoi cela a été fait ? « Avoir la moyenne à la matière Traitement de l’information » ne fait pas partie des réponses attendues.
+% Comment est organisé le rapport ?
+
+% ------------ 2 Présentation des données ------------
+\newpage
+\section{Présentation des données}
+\label{sec:data}
+% Texte à compléter.
+% Décrire le contenu des données utilisées, leur provenance, 
+% et la manière dont elles ont été collectées.
+
+\subsection{Description de la base de données}
+% Texte à compléter.
+
+\subsection{Prétraitement des données}
+% Texte à compléter.
+
+% ----------- 3 Présentation de la méthode -----------
+\newpage
+\section{Présentation de la méthode}
+\label{sec:method}
+% Texte à compléter.
+% Présentation rapide de la méthode d’analyse (à quoi elle sert et comment elle fonctionne)
+
+\subsection{Analyse des Correspondances Multiples}
+% Texte à compléter.
+
+\subsection{Mise en œuvre de l'ACM}
+% Texte à compléter.
+
+% ------------- 4 Analyse des résultats --------------
+\newpage
+\section{Analyse des résultats obtenus}
+\label{sec:results}
+% Texte à compléter.
+% Présenter les résultats obtenus et les analyser,
+% de manière concise, précise et expliquer au lecteur où il doit regarder et ce qu’il doit comprendre dans les figures et tableaux présentés
+
+\subsection{Présentation des résultats de l'ACM}
+% Texte à compléter.
+
+\subsection{Analyse des résultats de l'ACM}
+% Texte à compléter.
+
+% ------------------- 5 Conclusion -------------------
+\newpage
+\section{Conclusion}
+\label{sec:conclu}
+% Texte à compléter.
+% Résumer le travail réalisé, analyser l’intérêt de la méthode étudiée,
+% évaluer les limites de l’étude et potentiellement ouvrir à une discussion
+% On ne raconte pas sa vie ; sinon, on la met dans une partie séparée de type « Remerciements ».
+
+% ------------------ Bibliographie -------------------
+\newpage
+\begin{thebibliography}{9}
+% Références à compléter.
+% Le nom du ou des auteurs, le titre, 
+% le nom du journal ou de la conférence si c'est un article, 
+% l'adresse web du blog ou du code sinon, l'année de parution, ...
+% Plus d'informations sur la manière de rédiger des références bibliographiques : 
+% https://referencesbibliographiques.insa-lyon.fr/page/rediger-references
+
+% \bibitem{source1}
+% Nom de l'auteur, Titre de la source, Nom du journal ou de la conférence, Adresse web du blog ou du code, Année de parution.
+
+% Idées de sources bibliographiques :
+% INSA Lyon - Références bibliographiques
+% Overleaf - Documentation, templates et éditeur en ligne LaTeX
+
+\end{thebibliography}
+
+% -------------------- Templates ---------------------
+\newpage
+\section{Templates}
+\label{sec:templates}
+
+Pour faciliter la rédaction du rapport, nous avons fourni quelques templates pour les références aux sections, aux sources bibliographiques et aux figures. Vous pouvez les utiliser comme suit :\\
+
+\begin{itemize}
+\item 1. \textbf{Les références aux sections du document} :
+\\ Pour faire référence à une section, on utilise la commande \verb|\ref{label}|. Par exemple, pour faire référence à la section 2, on écrit \verb|\ref{sec:data}|.\\
+
+\item 2. \textbf{Les références bibliographiques} : 
+\\ Pour ajouter une référence bibliographique, on ajoute un élément dans l'environnement \verb|thebibliography|. Par exemple, pour ajouter une référence bibliographique avec le label \verb|source1|, on écrit :\\
+    \begin{verbatim}
+    \bibitem{source1}
+    Nom de l'auteur, Titre de la source, ...
+    \end{verbatim}
+Pour faire référence à cette source bibliographique, on utilise la commande \verb|\cite{label}|. Par exemple, pour faire référence à la source bibliographique avec le label \verb|source1|, on écrit \verb|\cite{source1}|.\\
+
+\item 3. \textbf{Les figures} : 
+\\ Pour insérer une figure, on utilise l'environnement \verb|figure|. Par exemple, pour insérer une figure avec le fichier \verb|image.png|, on écrit :\\
+    \begin{verbatim}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\textwidth]{report_images/image.pdf}
+        \caption{Légende de la figure}
+        \label{fig:label}
+    \end{figure}
+    \end{verbatim}
+Toute image utilisée dans le rapport doit être placée dans le dossier \verb|report_images|.\\
+Une image ne doit pas être insérée sans que l'on fasse référence à celle-ci auparavant dans le texte. Pour faire référence à une figure, on utilise la commande \verb|\ref{label}|. Par exemple, pour faire référence à la figure 1, on écrit \verb|\ref{fig:label}|.\\
+
+\item 4. \textbf{Les équations} :
+\\ Pour insérer une équation, on utilise l'environnement \verb|equation|. Par exemple, pour insérer l'équation $E=mc^2$, on écrit :\\
+    \begin{verbatim}
+    \begin{equation}
+        E=mc^2
+        \label{eq:label}
+    \end{equation}
+    \end{verbatim}
+Il faut introduire toutes les notations et mettre la ponctuation à la fin des équations : les équations font partie du texte. Pour faire référence à une équation, on utilise la commande \verb|\ref{label}|. Par exemple, pour faire référence à l'équation 1, on écrit \verb|\ref{eq:label}|.\\
+
+\item 5. \textbf{Les tableaux} :
+\\ Pour insérer un tableau, on utilise l'environnement \verb|tabular|. Par exemple, pour insérer un tableau avec deux colonnes et deux lignes, on écrit :\\
+    \begin{verbatim}
+    \begin{tabular}{l|cc}
+                & Colonne 1 & Colonne 2 \\ \hline
+        Ligne 1 & Valeur 1  & Valeur 2  \\
+        Ligne 2 & Valeur 3  & Valeur 4  \\
+        \caption{Légende du tableau}
+        \label{tab:label}
+    \end{tabular}
+    \end{verbatim}
+Pour faire référence à un tableau, on utilise la commande \verb|\ref{label}|. Par exemple, pour faire référence au tableau 1, on écrit \verb|\ref{tab:label}|.
+\end{itemize}
+
+\end{document}

@@ -31,23 +31,41 @@ Si le projet est déjà présent sur votre ordinateur, commencez directement par
 source envname/bin/activate
 ```
 
+## Compiler le rapport
+
+La compilation du rapport ne nécessite pas l’environnement Python. Il faut installer une distribution LaTeX qui fournit `pdflatex` (par exemple [BasicTeX](https://tug.org/mactex/morepackages.html) sur macOS), puis vérifier que la commande est disponible :
+
+```bash
+pdflatex --version
+```
+
+Depuis la racine du projet, compiler le fichier deux fois afin de mettre à jour la table des matières :
+
+```bash
+pdflatex -interaction=nonstopmode -halt-on-error rapport_projet_Dai_Ponge.tex
+pdflatex -interaction=nonstopmode -halt-on-error rapport_projet_Dai_Ponge.tex
+```
+
+Le PDF `rapport_projet_Dai_Ponge.pdf` est créé dans le dossier du projet. Les images de couverture doivent rester dans `report_images/` :
+
+- `report_images/dataset-cover.jpg`
+- `report_images/logo_enseirb.pdf`
+
 ## Commandes de base
 
 ```bash
 # Vérifier Python et pip utilisés dans l’environnement
-```bash
 python --version
 python -m pip --version
-```
 
 # Démarrer Jupyter Notebook
-```bash
 jupyter notebook
 ```
 
-# Quitter l’environnement virtuel lorsque vous avez terminé
+Jupyter Notebook s’ouvre dans le navigateur. Ouvrez `mushroom_analysis.ipynb` depuis le navigateur ou VS Code, en sélectionnant l’interpréteur/kernel de `envname`. Pour arrêter Jupyter, revenez dans le Terminal et faites `Ctrl+C`.
+
+Lorsque vous avez terminé, quittez l’environnement virtuel avec :
+
 ```bash
 deactivate
 ```
-
-Jupyter Notebook s’ouvre dans le navigateur. Ouvrez `mushroom_analysis.ipynb` depuis le navigateur ou VS Code, en sélectionnant l’interpréteur/kernel de `envname`. Pour arrêter Jupyter, revenez dans le Terminal et faites `Ctrl+C`.
