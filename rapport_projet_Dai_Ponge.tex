@@ -68,28 +68,31 @@ Année universitaire 2026 - 2027
 \newpage
 \section{Introduction}
 \label{sec:intro}
-% Texte à compléter.
-% De quoi traite le rapport ?
-% Qu’est-ce qui a été fait ?
-% Pourquoi cela a été fait ? « Avoir la moyenne à la matière Traitement de l’information » ne fait pas partie des réponses attendues.
-% Comment est organisé le rapport ?
+Ce rapport porte sur l'étude d'un jeu de données descriptif de champignons. Ce jeu contient des informations principalement qualitatives sur leurs caractéristiques morphologiques, ainsi qu'une variable indiquant s'ils sont comestibles ou vénéneux. Afin d'étudier les relations entre les différentes modalités et d'identifier les profils morphologiques associés à ces deux classes, nous utilisons une Analyse des Correspondances Multiples (ACM). Cette méthode permet notamment de représenter dans un même espace les modalités les plus proches et les caractéristiques communes aux champignons. \\
+
+Ce projet a été réalisé dans le cadre du cours \og Analyse de données \fg, avec pour objectif de mettre en application les notions vues en enseignement et de se perfectionner dans l'analyse de données qualitatives. La section \ref{sec:data} présente le jeu de données utilisé. La méthode d'analyse retenue et sa mise en œuvre sont décrites dans la section \ref{sec:method}. Les résultats obtenus sont ensuite analysés dans la section \ref{sec:results}. Enfin, la section \ref{sec:conclu} propose une synthèse du travail réalisé et discute l'intérêt de l'ACM pour cette étude. \\
 
 % ------------ 2 Présentation des données ------------
-\newpage
 \section{Présentation des données}
 \label{sec:data}
-% Texte à compléter.
-% Décrire le contenu des données utilisées, leur provenance, 
-% et la manière dont elles ont été collectées.
+Nous utilisons le fichier \texttt{mushrooms.csv} du jeu « Mushroom Classification », diffusé sur Kaggle \cite{mushroom-kaggle}. Selon la description de cette page, le jeu reprend des données initialement déposées dans le dépôt UCI Machine Learning le 27 avril 1987.
 
 \subsection{Description de la base de données}
-% Texte à compléter.
+La base contient 8\,124 observations et 23 variables. Selon la description Kaggle \cite{mushroom-kaggle}, il s’agit de descriptions d’échantillons hypothétiques correspondant à 23 espèces de champignons à lamelles des genres \emph{Agaricus} et \emph{Lepiota}, établies à partir du guide \emph{The Audubon Society Field Guide to North American Mushrooms} (1981). La variable \texttt{class} distingue les champignons comestibles (\texttt{e}, 4\,208 observations) de ceux étiquetés comme vénéneux (\texttt{p}, 3\,916 observations) ; cette dernière classe regroupe également les espèces dont la comestibilité est inconnue et qui ne sont pas recommandées. La répartition des observations entre ces deux classes est présentée à la figure~\ref{fig:repartition-classes}. \\
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{report_images/mushroom-class-distribution.pdf}
+    \caption{Répartition des champignons selon la classe indiquée dans le jeu de données.}
+    \label{fig:repartition-classes}
+\end{figure}
+
+Les 22 autres variables décrivent des caractéristiques telles que la forme, la surface et la couleur du chapeau, l’odeur, les lamelles, le pied, les anneaux, la couleur des spores ou encore l’habitat. Les variables sont qualitatives et leurs modalités sont généralement codées par des lettres. La description Kaggle \cite{mushroom-kaggle} rappelle qu’il n’existe pas de règle simple pour déterminer si un champignon est comestible : ces étiquettes décrivent le jeu de données et ne constituent pas une méthode pratique d’identification. \\
 
 \subsection{Prétraitement des données}
-% Texte à compléter.
+Le fichier ne contient pas de valeur manquante reconnue comme telle par pandas. En revanche, la modalité \texttt{?}, présente dans la variable \texttt{stalk-root}, signale une information inconnue ; elle est conservée comme une modalité à part entière, sans supprimer les observations concernées. La variable \texttt{veil-type} ne prenant qu’une seule modalité, elle est écartée des variables actives, car elle ne permet pas de distinguer les individus. Enfin, la variable \texttt{class} n’est pas utilisée comme variable active : elle est conservée comme variable illustrative afin de distinguer les champignons comestibles des champignons vénéneux dans l’interprétation des résultats. L’ACM est ainsi réalisée sur 21 variables actives, comportant au total 116 modalités.
 
 % ----------- 3 Présentation de la méthode -----------
-\newpage
 \section{Présentation de la méthode}
 \label{sec:method}
 % Texte à compléter.
@@ -102,7 +105,6 @@ Année universitaire 2026 - 2027
 % Texte à compléter.
 
 % ------------- 4 Analyse des résultats --------------
-\newpage
 \section{Analyse des résultats obtenus}
 \label{sec:results}
 % Texte à compléter.
@@ -116,7 +118,6 @@ Année universitaire 2026 - 2027
 % Texte à compléter.
 
 % ------------------- 5 Conclusion -------------------
-\newpage
 \section{Conclusion}
 \label{sec:conclu}
 % Texte à compléter.
@@ -125,7 +126,6 @@ Année universitaire 2026 - 2027
 % On ne raconte pas sa vie ; sinon, on la met dans une partie séparée de type « Remerciements ».
 
 % ------------------ Bibliographie -------------------
-\newpage
 \begin{thebibliography}{9}
 % Références à compléter.
 % Le nom du ou des auteurs, le titre, 
@@ -134,8 +134,10 @@ Année universitaire 2026 - 2027
 % Plus d'informations sur la manière de rédiger des références bibliographiques : 
 % https://referencesbibliographiques.insa-lyon.fr/page/rediger-references
 
-% \bibitem{source1}
-% Nom de l'auteur, Titre de la source, Nom du journal ou de la conférence, Adresse web du blog ou du code, Année de parution.
+\bibitem{mushroom-kaggle}
+UCI Machine Learning, \emph{Mushroom Classification}, Kaggle,
+\url{https://www.kaggle.com/datasets/uciml/mushroom-classification},
+consulté le 16 décembre 2026.
 
 % Idées de sources bibliographiques :
 % INSA Lyon - Références bibliographiques
