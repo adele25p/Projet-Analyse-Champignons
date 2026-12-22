@@ -98,10 +98,60 @@ Le fichier ne contient pas de valeur manquante reconnue comme telle par pandas. 
 Pour étudier les relations entre les caractéristiques qualitatives des champignons et repérer les profils associés aux classes « comestible » et « vénéneuse », nous utilisons l’Analyse des Correspondances Multiples (ACM). Cette méthode est adaptée à l’analyse simultanée de plusieurs variables qualitatives.
 
 \subsection{Analyse des Correspondances Multiples}
-% Texte à compléter.
+L'ACM généralise l'Analyse Factorielle des Correspondances (AFC) à plus de deux variables qualitatives \cite{cours-afc}. Elle permet d'étudier à la fois les ressemblances entre individus et les associations entre modalités. Son principe peut être décrit en cinq étapes.
+
+\begin{enumerate}
+\item \textbf{Construction du tableau disjonctif complet.} On considère \(n\) individus décrits par \(p\) variables qualitatives, la variable \(j\) possédant \(K_j\) modalités, soit \(K=\sum_{j=1}^{p}K_j\) modalités au total. On construit un tableau \(T\) de taille \(n\times K\), dont le terme \(t_{ik}\) vaut \(1\) si l'individu \(i\) possède la modalité \(k\), et \(0\) sinon. Chaque ligne a donc pour somme \(p\), et la somme de la colonne \(k\) est l'effectif \(n_k\) de la modalité. Ici, \(n=8\,124\), \(p=21\) et \(K=116\). Le tableau~\ref{tab:disjonctif} illustre ce codage sur trois champignons et trois variables.
+
+\begin{table}[h]
+    \centering
+    \small
+    \begin{tabular}{|c|ccc|}
+        \hline
+        \(i\) & Odeur & Lamelles & Meurtrissures \\ \hline
+        1 & piquante & étroites & oui \\
+        2 & amande & larges & oui \\
+        5 & aucune & larges & non \\ \hline
+    \end{tabular}
+
+    \medskip
+    \(\Downarrow\)
+    \medskip
+
+    \begin{tabular}{|c|cccc|cc|cc|}
+        \hline
+        & Odeur  & Odeur  & Odeur  & Odeur & Lamelles & Lamelles & Meurtrissures  & Meurtrissures  \\
+        \(i\) &  piquante &  amande &  aucune &  \dots & étroites & larges &  oui &  non \\
+        1 & 1 & 0 & 0 & 0 & 1 & 0 & 1 & 0 \\
+        2 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 0 \\
+        5 & 0 & 0 & 1 & 0 & 0 & 1 & 0 & 1 \\ \hline
+    \end{tabular}
+    \caption{Passage des données qualitatives (en haut) au tableau disjonctif complet (en bas) pour les champignons 1, 2 et 5 du jeu de données. La colonne « \dots » regroupe les autres odeurs.}
+    \label{tab:disjonctif}
+\end{table}
+
+\item \textbf{Application de l'AFC à ce tableau.} On divise \(T\) par la somme de ses termes, \(np\), pour obtenir les fréquences \(f_{ik}=t_{ik}/(np)\). Chaque individu a alors la même masse \(1/n\), et chaque modalité la masse \(n_k/(np)\). L'AFC compare ces fréquences au modèle d'indépendance, c'est-à-dire au produit des masses.
+
+\item \textbf{Mesure des ressemblances.} La proximité entre deux individus \(i\) et \(i'\) est mesurée par la distance du \(\chi^2\) :
+\begin{equation}
+    d^2(i,i')=\frac{1}{p}\sum_{k=1}^{K}\frac{n}{n_k}\left(t_{ik}-t_{i'k}\right)^2.
+\end{equation}
+Deux individus sont proches s'ils partagent beaucoup de modalités, et une différence portant sur une modalité rare pèse davantage. De même, le carré de la distance d'une modalité au centre du nuage vaut \(n/n_k-1\). Par exemple, il est d'environ \(30{,}7\) pour l'odeur piquante (\(n_k=256\)), contre \(1{,}3\) pour l'absence d'odeur (\(n_k=3\,528\)).
+
+\item \textbf{Recherche des axes factoriels.} La dispersion du nuage, appelée inertie, vaut au total \(K/p-1\), soit environ \(4{,}52\) pour nos données. Une diagonalisation fournit des axes orthogonaux, classés par inertie décroissante : l'inertie portée par l'axe \(s\) est sa valeur propre \(\lambda_s\). Projeter les nuages sur les premiers axes permet de les visualiser en faible dimension. En ACM, l'inertie est répartie sur de nombreux axes, ici \(K-p=95\), et les pourcentages bruts sous-estiment l'information représentée.
+
+\item \textbf{Interprétation des plans factoriels.} Individus et modalités peuvent être représentés sur une même carte grâce à la relation barycentrique :
+\begin{equation}
+    b_{ks}=\frac{1}{\sqrt{\lambda_s}}\sum_{i=1}^{n}\frac{t_{ik}}{n_k}\,a_{is},
+\end{equation}
+où \(a_{is}\) et \(b_{ks}\) sont les coordonnées respectives de l'individu \(i\) et de la modalité \(k\) sur l'axe \(s\). Au facteur \(1/\sqrt{\lambda_s}\) près, une modalité est donc au centre des individus qui la possèdent. Deux modalités proches et éloignées de l'origine tendent à concerner les mêmes individus ou des individus aux profils similaires. La contribution d'une modalité à l'axe \(s\), égale à \(n_k b_{ks}^2/(np\lambda_s)\), indique son poids dans la construction de cet axe.
+\end{enumerate}
 
 \subsection{Mise en œuvre de l'ACM}
 En pratique, nous avons utilisé la bibliothèque Python \texttt{prince} \cite{prince} pour réaliser l’ACM. L’appel à \texttt{MCA(...).fit(X)} effectue les calculs et fournit les coordonnées factorielles exploitées dans la suite. Nous avons demandé 95 composantes, correspondant au nombre maximal pour nos 21 variables actives et 116 modalités, avec le moteur de calcul \texttt{scipy}.
+
+Une variable dite illustrative, ici la classe, n'intervient pas dans le calcul des axes. Elle est seulement projetée ou utilisée pour colorer les individus, afin d'aider à l'interprétation.
+
 
 % ------------- 4 Analyse des résultats --------------
 \section{Analyse des résultats obtenus}
@@ -144,6 +194,10 @@ L'ACM constitue ainsi un outil pertinent pour synthétiser les relations entre p
 UCI Machine Learning, \emph{Mushroom Classification}, Kaggle,
 \url{https://www.kaggle.com/datasets/uciml/mushroom-classification},
 consulté le 16 décembre 2026.
+
+\bibitem{cours-afc}
+Charles Brazier, \emph{Analyse Factorielle des Correspondances (AFC)},
+support de cours EIN5-ISCI1, Bordeaux INP -- ENSEIRB-MATMECA, 2026.
 
 \bibitem{prince}
 Max Halford, \emph{Prince: A Python library for multivariate exploratory data analysis in Python}, 2023,
