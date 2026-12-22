@@ -95,35 +95,41 @@ Le fichier ne contient pas de valeur manquante reconnue comme telle par pandas. 
 % ----------- 3 Présentation de la méthode -----------
 \section{Présentation de la méthode}
 \label{sec:method}
-% Texte à compléter.
-% Présentation rapide de la méthode d’analyse (à quoi elle sert et comment elle fonctionne)
+Pour étudier les relations entre les caractéristiques qualitatives des champignons et repérer les profils associés aux classes « comestible » et « vénéneuse », nous utilisons l’Analyse des Correspondances Multiples (ACM). Cette méthode est adaptée à l’analyse simultanée de plusieurs variables qualitatives.
 
 \subsection{Analyse des Correspondances Multiples}
 % Texte à compléter.
 
 \subsection{Mise en œuvre de l'ACM}
-% Texte à compléter.
+En pratique, nous avons utilisé la bibliothèque Python \texttt{prince} \cite{prince} pour réaliser l’ACM. L’appel à \texttt{MCA(...).fit(X)} effectue les calculs et fournit les coordonnées factorielles exploitées dans la suite. Nous avons demandé 95 composantes, correspondant au nombre maximal pour nos 21 variables actives et 116 modalités, avec le moteur de calcul \texttt{scipy}.
 
 % ------------- 4 Analyse des résultats --------------
 \section{Analyse des résultats obtenus}
 \label{sec:results}
-% Texte à compléter.
-% Présenter les résultats obtenus et les analyser,
-% de manière concise, précise et expliquer au lecteur où il doit regarder et ce qu’il doit comprendre dans les figures et tableaux présentés
 
 \subsection{Présentation des résultats de l'ACM}
-% Texte à compléter.
+Les résultats de l’ACM sont représentés sur la figure~\ref{fig:carte-individus-modalites}, qui projette les individus et les modalités sur le plan défini par les deux premiers axes factoriels. Pour les superposer, les coordonnées factorielles des individus sont divisées par la racine carrée de la valeur propre de chaque axe. La position d’une modalité correspond alors au barycentre des individus qui la possèdent. Les couleurs indiquent la classe des champignons, utilisée comme variable illustrative, et les croix en marquent les barycentres. Seules les 15 modalités les plus contributives au plan sont affichées afin de préserver la lisibilité.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{report_images/mca-individuals-and-modalities.pdf}
+    \caption{Carte superposée des individus et des modalités. Chaque point coloré est un champignon (la classe est illustrative) et chaque point noir est une modalité. Seules les 15 modalités les plus contributives sont affichées.}
+    \label{fig:carte-individus-modalites}
+\end{figure}
 
 \subsection{Analyse des résultats de l'ACM}
-% Texte à compléter.
+Sur l’axe 1, le barycentre des champignons étiquetés comme comestibles se situe à gauche de celui des champignons étiquetés comme vénéneux. Le coefficient \(\eta^2\), qui mesure la part de la variance des coordonnées d’un axe associée à la classe, vaut \(0{,}51\) pour l’axe 1 et \(0{,}09\) pour l’axe 2. La classe est donc davantage associée au premier axe, mais les nuages d’individus se recouvrent : cette opposition ne sépare pas parfaitement les deux étiquettes. \\
+
+À droite de la carte, deux groupes d’individus étiquetés comme vénéneux se distinguent. Le groupe situé dans la partie supérieure est proche des modalités \emph{type d’anneau : large} et \emph{couleur des spores : chocolat}, ainsi que de \emph{odeur : fétide} et \emph{surface du pied au-dessus de l’anneau : soyeuse}. Le second groupe, situé en bas à droite, est associé aux modalités \emph{couleur des spores : blanche}, \emph{base du pied : inconnue} et \emph{couleur des lamelles : chamois}. \\
+
+À gauche, les modalités \emph{meurtrissures : présentes} et \emph{type d’anneau : pendant} se situent dans la zone où se concentre le nuage des individus comestibles. Un groupe plus isolé, en bas à gauche, est associé à \emph{couleur du pied : orange} et \emph{attache des lamelles : attachée}. Enfin, les modalités de surface du pied au-dessus et au-dessous de l’anneau ont des positions proches, ce qui suggère qu’elles apportent une information similaire sur ce plan. Ces rapprochements décrivent des associations dans le jeu de données ; ils ne constituent pas une règle d’identification des champignons.
 
 % ------------------- 5 Conclusion -------------------
 \section{Conclusion}
 \label{sec:conclu}
-% Texte à compléter.
-% Résumer le travail réalisé, analyser l’intérêt de la méthode étudiée,
-% évaluer les limites de l’étude et potentiellement ouvrir à une discussion
-% On ne raconte pas sa vie ; sinon, on la met dans une partie séparée de type « Remerciements ».
+Cette étude a permis d'appliquer une Analyse des Correspondances Multiples aux caractéristiques qualitatives des champignons afin d'étudier les profils morphologiques associés à leur comestibilité. Le premier axe factoriel oppose nettement les deux classes (\(\eta^2=0{,}51\)) et fait apparaître plusieurs associations, notamment entre certains champignons vénéneux et une odeur fétide ou une surface du pied soyeuse. \\ 
+
+L'ACM constitue ainsi un outil pertinent pour synthétiser les relations entre plusieurs variables qualitatives et rendre les profils plus faciles à interpréter. Toutefois, les nuages des deux classes se recouvrent partiellement : les résultats restent descriptifs et ne permettent pas de conclure à un test de comestibilité fiable. Une poursuite possible serait d'étudier les axes suivants et de comparer les variables avec une méthode prédictive.
 
 % ------------------ Bibliographie -------------------
 \begin{thebibliography}{9}
@@ -139,8 +145,11 @@ UCI Machine Learning, \emph{Mushroom Classification}, Kaggle,
 \url{https://www.kaggle.com/datasets/uciml/mushroom-classification},
 consulté le 16 décembre 2026.
 
-% Idées de sources bibliographiques :
-% INSA Lyon - Références bibliographiques
+\bibitem{prince}
+Max Halford, \emph{Prince: A Python library for multivariate exploratory data analysis in Python}, 2023,
+\url{https://maxhalford.github.io/prince/mca/},
+consulté le 16 décembre 2026.
+
 % Overleaf - Documentation, templates et éditeur en ligne LaTeX
 
 \end{thebibliography}
