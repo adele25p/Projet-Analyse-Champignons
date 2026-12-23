@@ -52,7 +52,7 @@ Année universitaire 2026 - 2027
 \hfill
 \begin{minipage}[c]{0.3\textwidth}
 \centering
-\includegraphics[width=\linewidth]{report_images/logo_enseirb.pdf}
+\includegraphics[width=\linewidth]{report_images/logo-enseirb.pdf}
 \end{minipage}
 
 % -- Pas de numéro de page pour la page de titre --
@@ -68,9 +68,9 @@ Année universitaire 2026 - 2027
 \newpage
 \section{Introduction}
 \label{sec:intro}
-Ce rapport porte sur l'étude d'un jeu de données descriptif de champignons. Ce jeu contient des informations principalement qualitatives sur leurs caractéristiques morphologiques, ainsi qu'une variable indiquant s'ils sont comestibles ou vénéneux. Afin d'étudier les relations entre les différentes modalités et d'identifier les profils morphologiques associés à ces deux classes, nous utilisons une Analyse des Correspondances Multiples (ACM). Cette méthode permet notamment de représenter dans un même espace les modalités les plus proches et les caractéristiques communes aux champignons. \\
+Ce rapport porte sur l'étude d'un jeu de données descriptif de champignons. Ce jeu contient des informations principalement qualitatives sur leurs caractéristiques morphologiques, ainsi qu'une variable indiquant s'ils sont comestibles ou vénéneux. Afin d'étudier les relations entre les différentes modalités et d'identifier les profils morphologiques associés à ces deux classes, nous utilisons une Analyse des Correspondances Multiples (ACM). Cette méthode permet de représenter dans un même plan les champignons et les modalités qui les décrivent. Nous cherchons à répondre à trois questions : quelles modalités sont souvent présentes ensemble, quels profils de champignons se dégagent, et dans quelle mesure ces profils correspondent aux classes « comestible » et « vénéneuse » ? \\
 
-Ce projet a été réalisé dans le cadre du cours \og Analyse de données \fg, avec pour objectif de mettre en application les notions vues en enseignement et de se perfectionner dans l'analyse de données qualitatives. La section \ref{sec:data} présente le jeu de données utilisé. La méthode d'analyse retenue et sa mise en œuvre sont décrites dans la section \ref{sec:method}. Les résultats obtenus sont ensuite analysés dans la section \ref{sec:results}. Enfin, la section \ref{sec:conclu} propose une synthèse du travail réalisé et discute l'intérêt de l'ACM pour cette étude. \\
+Ce projet a été réalisé dans le cadre du cours \og Analyse de données \fg, avec pour objectif de mettre en application les notions vues en enseignement et de se perfectionner dans l'analyse de données qualitatives. La section \ref{sec:data} présente le jeu de données utilisé. La méthode d'analyse retenue et sa mise en œuvre sont décrites dans la section \ref{sec:method}. Les résultats obtenus sont ensuite analysés dans la section \ref{sec:results}. Enfin, la section \ref{sec:conclu} propose une synthèse du travail réalisé et discute l'intérêt de l'ACM pour cette étude.
 
 % ------------ 2 Présentation des données ------------
 \section{Présentation des données}
@@ -80,14 +80,14 @@ Nous utilisons le fichier \texttt{mushrooms.csv} du jeu « Mushroom Classificati
 \subsection{Description de la base de données}
 La base contient 8\,124 observations et 23 variables. Selon la description Kaggle \cite{mushroom-kaggle}, il s’agit de descriptions d’échantillons hypothétiques correspondant à 23 espèces de champignons à lamelles des genres \emph{Agaricus} et \emph{Lepiota}, établies à partir du guide \emph{The Audubon Society Field Guide to North American Mushrooms} (1981). La variable \texttt{class} distingue les champignons comestibles (\texttt{e}, 4\,208 observations) de ceux étiquetés comme vénéneux (\texttt{p}, 3\,916 observations) ; cette dernière classe regroupe également les espèces dont la comestibilité est inconnue et qui ne sont pas recommandées. La répartition des observations entre ces deux classes est présentée à la figure~\ref{fig:repartition-classes}. \\
 
-\begin{figure}[h]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{report_images/mushroom-class-distribution.pdf}
     \caption{Répartition des champignons selon la classe indiquée dans le jeu de données.}
     \label{fig:repartition-classes}
 \end{figure}
 
-Les 22 autres variables décrivent des caractéristiques telles que la forme, la surface et la couleur du chapeau, l’odeur, les lamelles, le pied, les anneaux, la couleur des spores ou encore l’habitat. Les variables sont qualitatives et leurs modalités sont généralement codées par des lettres. La description Kaggle \cite{mushroom-kaggle} rappelle qu’il n’existe pas de règle simple pour déterminer si un champignon est comestible : ces étiquettes décrivent le jeu de données et ne constituent pas une méthode pratique d’identification. \\
+Les 22 autres variables décrivent des caractéristiques telles que la forme, la surface et la couleur du chapeau, l’odeur, les lamelles, le pied, les anneaux, la couleur des spores ou encore l’habitat. Les variables sont qualitatives et leurs modalités sont généralement codées par des lettres. La description Kaggle \cite{mushroom-kaggle} rappelle qu’il n’existe pas de règle simple pour déterminer si un champignon est comestible : ces étiquettes décrivent le jeu de données et ne constituent pas une méthode pratique d’identification.
 
 \subsection{Prétraitement des données}
 Le fichier ne contient pas de valeur manquante reconnue comme telle par pandas. En revanche, la modalité \texttt{?}, présente dans la variable \texttt{stalk-root}, signale une information inconnue ; elle est conservée comme une modalité à part entière, sans supprimer les observations concernées. La variable \texttt{veil-type} ne prenant qu’une seule modalité, elle est écartée des variables actives, car elle ne permet pas de distinguer les individus. Enfin, la variable \texttt{class} n’est pas utilisée comme variable active : elle est conservée comme variable illustrative afin de distinguer les champignons comestibles des champignons vénéneux dans l’interprétation des résultats. L’ACM est ainsi réalisée sur 21 variables actives, comportant au total 116 modalités.
@@ -98,10 +98,10 @@ Le fichier ne contient pas de valeur manquante reconnue comme telle par pandas. 
 Pour étudier les relations entre les caractéristiques qualitatives des champignons et repérer les profils associés aux classes « comestible » et « vénéneuse », nous utilisons l’Analyse des Correspondances Multiples (ACM). Cette méthode est adaptée à l’analyse simultanée de plusieurs variables qualitatives.
 
 \subsection{Analyse des Correspondances Multiples}
-L'ACM généralise l'Analyse Factorielle des Correspondances (AFC) à plus de deux variables qualitatives \cite{cours-afc}. Elle permet d'étudier à la fois les ressemblances entre individus et les associations entre modalités. Son principe peut être décrit en cinq étapes.
+L'ACM généralise l'Analyse Factorielle des Correspondances (AFC) à plus de deux variables qualitatives \cite{cours-afc}. Elle permet d'étudier à la fois les ressemblances entre individus et les associations entre modalités. Son principe peut être décrit en cinq étapes. \\
 
 \begin{enumerate}
-\item \textbf{Construction du tableau disjonctif complet.} On considère \(n\) individus décrits par \(p\) variables qualitatives, la variable \(j\) possédant \(K_j\) modalités, soit \(K=\sum_{j=1}^{p}K_j\) modalités au total. On construit un tableau \(T\) de taille \(n\times K\), dont le terme \(t_{ik}\) vaut \(1\) si l'individu \(i\) possède la modalité \(k\), et \(0\) sinon. Chaque ligne a donc pour somme \(p\), et la somme de la colonne \(k\) est l'effectif \(n_k\) de la modalité. Ici, \(n=8\,124\), \(p=21\) et \(K=116\). Le tableau~\ref{tab:disjonctif} illustre ce codage sur trois champignons et trois variables.
+\item \textbf{Construction du tableau disjonctif complet.} On considère \(n\) individus décrits par \(p\) variables qualitatives, la variable \(j\) possédant \(K_j\) modalités, soit \(K=\sum_{j=1}^{p}K_j\) modalités au total. On construit un tableau \(T\) de taille \(n\times K\), dont le terme \(t_{ik}\) vaut \(1\) si l'individu \(i\) possède la modalité \(k\), et \(0\) sinon. Chaque ligne a donc pour somme \(p\), et la somme de la colonne \(k\) est l'effectif \(n_k\) de la modalité. Ici, \(n=8\,124\), \(p=21\) et \(K=116\). Le tableau~\ref{tab:disjonctif} illustre ce codage sur trois champignons et trois variables. \\
 
 \begin{table}[h]
     \centering
@@ -130,22 +130,28 @@ L'ACM généralise l'Analyse Factorielle des Correspondances (AFC) à plus de de
     \label{tab:disjonctif}
 \end{table}
 
-\item \textbf{Application de l'AFC à ce tableau.} On divise \(T\) par la somme de ses termes, \(np\), pour obtenir les fréquences \(f_{ik}=t_{ik}/(np)\). Chaque individu a alors la même masse \(1/n\), et chaque modalité la masse \(n_k/(np)\). L'AFC compare ces fréquences au modèle d'indépendance, c'est-à-dire au produit des masses.
+\item \textbf{Application de l'AFC à ce tableau.} On divise \(T\) par la somme de ses termes, \(np\), pour obtenir les fréquences \(f_{ik}=t_{ik}/(np)\). Chaque individu a alors la même masse \(1/n\), et chaque modalité la masse \(n_k/(np)\). L'AFC compare ces fréquences au modèle d'indépendance, c'est-à-dire au produit des masses. \\
 
 \item \textbf{Mesure des ressemblances.} La proximité entre deux individus \(i\) et \(i'\) est mesurée par la distance du \(\chi^2\) :
 \begin{equation}
     d^2(i,i')=\frac{1}{p}\sum_{k=1}^{K}\frac{n}{n_k}\left(t_{ik}-t_{i'k}\right)^2.
 \end{equation}
-Deux individus sont proches s'ils partagent beaucoup de modalités, et une différence portant sur une modalité rare pèse davantage. De même, le carré de la distance d'une modalité au centre du nuage vaut \(n/n_k-1\). Par exemple, il est d'environ \(30{,}7\) pour l'odeur piquante (\(n_k=256\)), contre \(1{,}3\) pour l'absence d'odeur (\(n_k=3\,528\)).
+Deux individus sont proches s'ils partagent beaucoup de modalités, et une différence portant sur une modalité rare pèse davantage. De même, le carré de la distance d'une modalité au centre du nuage vaut \(n/n_k-1\). Par exemple, il est d'environ \(30{,}7\) pour l'odeur piquante (\(n_k=256\)), contre \(1{,}3\) pour l'absence d'odeur (\(n_k=3\,528\)). \\
 
-\item \textbf{Recherche des axes factoriels.} La dispersion du nuage, appelée inertie, vaut au total \(K/p-1\), soit environ \(4{,}52\) pour nos données. Une diagonalisation fournit des axes orthogonaux, classés par inertie décroissante : l'inertie portée par l'axe \(s\) est sa valeur propre \(\lambda_s\). Projeter les nuages sur les premiers axes permet de les visualiser en faible dimension. En ACM, l'inertie est répartie sur de nombreux axes, ici \(K-p=95\), et les pourcentages bruts sous-estiment l'information représentée.
+\item \textbf{Recherche des axes factoriels.} La dispersion du nuage \(N_I\) des individus autour de son centre \(G_I\), appelée inertie, est la somme des carrés des distances du \(\chi^2\) à ce centre, pondérés par la masse \(f_{i\bullet}=1/n\) de chaque individu :
+\begin{equation}
+    \text{Inertie}(N_I/G_I)=\sum_{i=1}^{n}f_{i\bullet}\,d^2_{\chi^2}(i,G_I).
+\end{equation}
+En ACM, elle vaut au total \(K/p-1\). Une diagonalisation fournit des axes orthogonaux, classés par inertie décroissante : l'inertie portée par l'axe \(s\) est sa valeur propre \(\lambda_s\). La somme des valeurs propres est donc égale à l'inertie totale, et la part d'inertie de l'axe \(s\) vaut \(\lambda_s/\sum_t\lambda_t\). Pour choisir les axes, on repère ceux dont la valeur propre dépasse l'inertie moyenne \(1/p\). Projeter les nuages sur les premiers axes permet de les visualiser en faible dimension. En ACM, l'inertie est répartie sur de nombreux axes, ici \(K-p=95\), et les pourcentages bruts sous-estiment l'information représentée. \\
 
 \item \textbf{Interprétation des plans factoriels.} Individus et modalités peuvent être représentés sur une même carte grâce à la relation barycentrique :
 \begin{equation}
     b_{ks}=\frac{1}{\sqrt{\lambda_s}}\sum_{i=1}^{n}\frac{t_{ik}}{n_k}\,a_{is},
 \end{equation}
-où \(a_{is}\) et \(b_{ks}\) sont les coordonnées respectives de l'individu \(i\) et de la modalité \(k\) sur l'axe \(s\). Au facteur \(1/\sqrt{\lambda_s}\) près, une modalité est donc au centre des individus qui la possèdent. Deux modalités proches et éloignées de l'origine tendent à concerner les mêmes individus ou des individus aux profils similaires. La contribution d'une modalité à l'axe \(s\), égale à \(n_k b_{ks}^2/(np\lambda_s)\), indique son poids dans la construction de cet axe.
+où \(a_{is}\) et \(b_{ks}\) sont les coordonnées respectives de l'individu \(i\) et de la modalité \(k\) sur l'axe \(s\). Au facteur \(1/\sqrt{\lambda_s}\) près, une modalité est donc au centre des individus qui la possèdent. Deux modalités proches et éloignées de l'origine tendent à concerner les mêmes individus ou des individus aux profils similaires. La contribution d'une modalité à l'axe \(s\), égale à \(n_k b_{ks}^2/(np\lambda_s)\), indique son poids dans la construction de cet axe. \\
 \end{enumerate}
+
+Pour superposer les individus et les modalités, les coordonnées des individus sont divisées par \(\sqrt{\lambda_s}\) : chaque modalité se place alors au barycentre des individus qui la possèdent. Enfin, le lien entre un axe et la classe est mesuré par le coefficient \(\eta^2\), rapport entre la variance expliquée par la classe et la variance totale des coordonnées sur cet axe. Il vaut \(0\) en l'absence de lien et \(1\) si la classe détermine entièrement les coordonnées.
 
 \subsection{Mise en œuvre de l'ACM}
 En pratique, nous avons utilisé la bibliothèque Python \texttt{prince} \cite{prince} pour réaliser l’ACM. L’appel à \texttt{MCA(...).fit(X)} effectue les calculs et fournit les coordonnées factorielles exploitées dans la suite. Nous avons demandé 95 composantes, correspondant au nombre maximal pour nos 21 variables actives et 116 modalités, avec le moteur de calcul \texttt{scipy}.
@@ -157,18 +163,48 @@ Une variable dite illustrative, ici la classe, n'intervient pas dans le calcul d
 \section{Analyse des résultats obtenus}
 \label{sec:results}
 
-\subsection{Présentation des résultats de l'ACM}
-Les résultats de l’ACM sont représentés sur la figure~\ref{fig:carte-individus-modalites}, qui projette les individus et les modalités sur le plan défini par les deux premiers axes factoriels. Pour les superposer, les coordonnées factorielles des individus sont divisées par la racine carrée de la valeur propre de chaque axe. La position d’une modalité correspond alors au barycentre des individus qui la possèdent. Les couleurs indiquent la classe des champignons, utilisée comme variable illustrative, et les croix en marquent les barycentres. Seules les 15 modalités les plus contributives au plan sont affichées afin de préserver la lisibilité.
+\subsection{Inertie et choix des axes}
+L'inertie totale obtenue est de \(4{,}524\). Le tableau~\ref{tab:inertie} et la figure~\ref{fig:inertie} présentent les huit premiers axes.
 
-\begin{figure}[h]
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Axe & Valeur propre & Inertie (\%) & Inertie cumulée (\%) \\ \hline
+        1 & 0,340 & 7,5 & 7,5 \\
+        2 & 0,331 & 7,3 & 14,8 \\
+        3 & 0,292 & 6,5 & 21,3 \\
+        4 & 0,255 & 5,6 & 26,9 \\
+        5 & 0,219 & 4,8 & 31,8 \\
+        6 & 0,203 & 4,5 & 36,2 \\
+        7 & 0,183 & 4,0 & 40,3 \\
+        8 & 0,151 & 3,3 & 43,6 \\ \hline
+    \end{tabular}
+    \caption{Valeur propre et part de l'inertie totale des huit premiers axes factoriels.}
+    \label{tab:inertie}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{report_images/mca-inertia.pdf}
+    \caption{Valeurs propres (à gauche) et part de l'inertie totale (à droite) des huit premiers axes factoriels.}
+    \label{fig:inertie}
+\end{figure}
+
+Les deux premiers axes cumulent \(14{,}8\,\%\) de l'inertie. Cette valeur est faible car l'inertie se répartit sur 95 axes. Au total, 20 axes dépassent le seuil \(1/p\approx 0{,}048\) et cumulent \(63{,}5\,\%\) de l'inertie. Le premier plan ne résume donc qu'une partie de l'information.
+
+\subsection{Présentation des résultats de l'ACM}
+Les résultats de l’ACM sont représentés sur la figure~\ref{fig:carte-individus-modalites}, qui projette les individus et les modalités sur le plan défini par les deux premiers axes factoriels. Les couleurs indiquent la classe des champignons, utilisée comme variable illustrative, et les croix en marquent les barycentres. Seules les 15 modalités les plus contributives au plan sont affichées afin de préserver la lisibilité. « Haut » et « bas » désignent les parties du pied au-dessus et au-dessous de l'anneau.
+
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{report_images/mca-individuals-and-modalities.pdf}
-    \caption{Carte superposée des individus et des modalités. Chaque point coloré est un champignon (la classe est illustrative) et chaque point noir est une modalité. Seules les 15 modalités les plus contributives sont affichées.}
+    \caption{Carte superposée des individus et des modalités sur les axes 1 et 2. Les points verts (comestibles) et orange (vénéneux) sont des champignons, les croix les barycentres des deux classes et les points noirs les 15 modalités les plus contributives. La classe n'intervient pas dans le calcul des axes.}
     \label{fig:carte-individus-modalites}
 \end{figure}
 
 \subsection{Analyse des résultats de l'ACM}
-Sur l’axe 1, le barycentre des champignons étiquetés comme comestibles se situe à gauche de celui des champignons étiquetés comme vénéneux. Le coefficient \(\eta^2\), qui mesure la part de la variance des coordonnées d’un axe associée à la classe, vaut \(0{,}51\) pour l’axe 1 et \(0{,}09\) pour l’axe 2. La classe est donc davantage associée au premier axe, mais les nuages d’individus se recouvrent : cette opposition ne sépare pas parfaitement les deux étiquettes. \\
+Sur l’axe 1, le barycentre des champignons étiquetés comme comestibles se situe à gauche de celui des champignons étiquetés comme vénéneux. Le coefficient \(\eta^2\) vaut \(0{,}51\) pour l’axe 1 et \(0{,}09\) pour l’axe 2. La classe est donc davantage associée au premier axe, mais les nuages d’individus se recouvrent : cette opposition ne sépare pas parfaitement les deux étiquettes. \\
 
 À droite de la carte, deux groupes d’individus étiquetés comme vénéneux se distinguent. Le groupe situé dans la partie supérieure est proche des modalités \emph{type d’anneau : large} et \emph{couleur des spores : chocolat}, ainsi que de \emph{odeur : fétide} et \emph{surface du pied au-dessus de l’anneau : soyeuse}. Le second groupe, situé en bas à droite, est associé aux modalités \emph{couleur des spores : blanche}, \emph{base du pied : inconnue} et \emph{couleur des lamelles : chamois}. \\
 
